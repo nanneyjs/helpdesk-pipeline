@@ -1,0 +1,23 @@
+bundle:
+  name: helpdesk_pipeline
+
+resources:
+  jobs:
+    explore_teams_job:
+      name: explore_teams_job
+      tasks:
+        - task_key: explore_teams
+          spark_python_task:
+            python_file: ./src/explore_teams.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "6"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      profile: DEFAULT   # workspace comes from this profile in ~/.databrickscfg
