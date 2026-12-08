@@ -20,4 +20,4 @@ Holds validated and clean data from bronze, never directly from source files. Si
 Holds data specifically modeled for reporting. Specifically we will be creating tables to view ticket resolution time, workload by team, and reports by requesters to see if there are specific individuals who are putting in more tickets than others.
 
 ## Sensitive data
-The main piece of sensitive data is the email address tied to the requesters files, this data will be kept out of the gold layer to prevent business users from being able to access that data. Bronze will only accessed by the Data Engineering team who all have access to view sensitive data. For the silver layer we will use column masks to prevent those who are not allowed to see the sensitive data.
+The main piece of sensitive data is the email address tied to the requesters files, this data will be kept out of the gold layer to prevent business users from being able to access that data. Bronze will only be accessed by the Data Engineering team who all have access to view sensitive data. For the silver layer we will use column masks to prevent those who are not allowed to see the sensitive data.
