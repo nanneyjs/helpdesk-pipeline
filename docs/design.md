@@ -1,20 +1,16 @@
 # Help Desk Pipeline – Design
 
 ## Overview
-One or two sentences on what this pipeline does and who uses it.
+This pipeline is being build to load in data from our internal helpdesk tool. We want to provide metrics regarding ticket resolution time and see what teams are working on what issues the most.
 
 ## Sources
-| Source    | Format    | Lands in (bronze table)             |
-|-----------|-----------|-------------------------------------|
-|Tickets    | JSON      | helpdesk_bronze.tickets_events_raw  |
-|events     | files     |                                     |
-|-----------|-----------|-------------------------------------|
-|Teams      | Reference | helpdesk_bronze.teams_raw           |
-|           | list      |                                     |
-|-----------|-----------|-------------------------------------|      
-| Requsters | Reference | helpdesk_bronze.requesters_raw      |
-|           | list      |                                     |
-|-----------|-----------|-------------------------------------|
+| Source         | Format          | Lands in (bronze table)             |
+|----------------|-----------------|-------------------------------------|
+| Tickets events | JSON files      | helpdesk_bronze.tickets_events_raw  |
+| Teams          | Reference list  | helpdesk_bronze.teams_raw           |     
+| Requsters      | Reference       | helpdesk_bronze.requesters_raw      |
+
+
 ## Layers
 ### Bronze - Holds raw data from the helpdesk, add reference file column and timestamp of when data was loaded.
 ### Silver - Holds validated and cleam data from bronze, never directly from source files.
