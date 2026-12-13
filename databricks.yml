@@ -15,6 +15,19 @@ resources:
           spec:
             environment_version: "6"
 
+  pipelines:
+    helpdesk_pipeline:
+      name: helpdesk_pipeline
+      catalog: workspace
+      schema: helpdesk_bronze
+      serverless: true
+      root_path: ./src/pipeline
+      libraries:
+        - glob:
+            include: ./src/pipeline/**
+      configuration:
+        raw_path: /Volumes/workspace/helpdesk/raw_files
+
 targets:
   dev:
     mode: development
