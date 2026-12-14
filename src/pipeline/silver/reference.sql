@@ -9,7 +9,7 @@ FROM teams_raw
 QUALIFY ROW_NUMBER() OVER (PARTITION BY team_id ORDER BY _ingested_at DESC) = 1;
 
 CREATE OR REFRESH MATERIALIZED VIEW workspace.helpdesk_silver.requesters
-COMMENT 'Current requesters. Contains PII (email): mask in Module 9.'
+COMMENT 'Current requesters. Contains PII (email): restrict with a column mask.'
 AS SELECT
   CAST(requester_id AS INT) AS requester_id,
   full_name,

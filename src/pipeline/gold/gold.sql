@@ -85,7 +85,7 @@ GROUP BY ALL;
 
 
 -- =========================================================
--- AGGREGATE: ticket demand by department (answers the design doc question)
+-- AGGREGATE: ticket demand by department (reported by department, not by person)
 -- =========================================================
 CREATE OR REFRESH MATERIALIZED VIEW workspace.helpdesk_gold.requests_by_department
 COMMENT 'Ticket volume by requester department and subject. Reported by department, not by person.'
