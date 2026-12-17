@@ -14,6 +14,34 @@ resources:
         - environment_key: default
           spec:
             environment_version: "6"
+    helpdesk_daily_job:
+      name: helpdesk_daily_job
+      schedule:
+        quartz_cron_expression: "0 0 7 * * ?"   # every day at 7:00 AM
+        timezone_id: America/Chicago            # change to your time zone
+        pause_status: UNPAUSED                  # dev mode pauses it anyway
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.helpdesk_pipeline.id}
+          max_retries: 1
+          min_retry_interval_millis: 300000     # wait 5 minutes before retrying
+
+        - task_key: check_quarantine_rate
+          depends_on:
+            - task_key: refresh_pipeline
+          spark_python_task:
+            python_file: ./src/checks/check_quarantine_rate.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "6"
 
   pipelines:
     helpdesk_pipeline:
